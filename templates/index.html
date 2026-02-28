@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - Movie Recommendation Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <i class="fas fa-film"></i> CineMatch
+            </div>
+            <div class="navbar-menu">
+                <a href="#" class="navbar-link active">Recommendations</a>
+                <a href="#trending" class="navbar-link">Trending</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover Your Next Favorite Movie</h1>
+            <p class="hero-subtitle">Enter a movie you love, and get personalized recommendations</p>
+            
+            <!-- Search Section -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input 
+                        type="text" 
+                        id="movieInput" 
+                        class="search-input" 
+                        placeholder="Search for a movie..."
+                        autocomplete="off"
+                    >
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div id="suggestions" class="suggestions-dropdown"></div>
+                </div>
+                <p class="search-hint">Try "The Dark Knight" or "Inception"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Finding amazing recommendations...</p>
+    </div>
+
+    <!-- Recommendations Section -->
+    <section id="recommendationsSection" class="recommendations-section hidden">
+        <div class="container">
+            <h2 id="recommendationTitle" class="section-title">Because You Watched <span id="movieTitle"></span></h2>
+            
+            <!-- Recommendations Grid -->
+            <div id="recommendationsContainer" class="movies-grid"></div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section id="trending" class="trending-section">
+        <div class="container">
+            <h2 class="section-title">Trending Now</h2>
+            <div id="trendingContainer" class="movies-grid"></div>
+        </div>
+    </section>
+
+    <!-- Movie Detail Modal -->
+    <div id="movieModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <img id="modalPoster" src="" alt="Movie Poster" class="modal-poster">
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span class="release-date"><i class="fas fa-calendar"></i> <span id="modalDate"></span></span>
+                        <span class="rating"><i class="fas fa-star"></i> <span id="modalRating"></span>/10</span>
+                    </div>
+                    <p id="modalOverview" class="modal-overview"></p>
+                    <button class="modal-btn" id="getRecommendationsBtn">Get Recommendations Based on This</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast hidden">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage"></span>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="toast success hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="successMessage"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 CineMatch. Personalized movie recommendations powered by AI.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
